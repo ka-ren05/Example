@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Karen Blukoo's Dream Villa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="js/water.js"></script>
+</head>
+            
+<body>
+<a-scene background="color: #cfe8ff">    
+    <!----------- ASSETS ---------->
+    <a-assets>
+        <img id="floorTex" src="assets/textures/floor.jpg" />
+        <img id="grassTex" src="assets/textures/grass.jpg" />
+        <img id="kitchenwallTex" src="assets/textures/kitchen_wall.jpg" />
+        <img id="outerwallTex" src="assets/textures/outer_wall.jpg" />
+        <img id="innerwallTex" src="assets/textures/inner_wall.jpg" />
+        <img id="waterTex" src="assets/textures/water.jpg" />
+        <img id="pavementTex" src="assets/textures/pavement.jpg" />
+        <img id="roofTex" src="assets/textures/roof.jpg" />
+    </a-assets>
+            
+    <!------------ CAMERA ------------>
+    <a-entity position="25 7 12">
+       <a-camera look-controls="enabled: true"></a-camera>
+    </a-entity>
+            
+    <!------------ LIGHTING ------------>
+    <!------------ SUN LIGHT (PRIMARY) ------------>
+    <a-light type="point" position="0 0 0" intensity="1.5" distance="60"></a-light>
+    <a-light type="directional" intensity="0.8" positions="5 10 5"></a-light>
+            
+    <!-- GROUND OUTSIDE -->
+   <a-plane rotation="-90 0 0" width="50" height="44" material="src:#pavementTex; repeat: 20 20"></a-plane>
+    
+    <!---------- HOUSE BASE -------------->
+    <!------------ FLOOR ------------->
+    <a-plane rotation="-90 0 0" position=" 0 0 0" width="18" height="12" material="src:#floorTex; repeat:6 4"></a-plane>
+                
+    <!-------------- OUTER WALLS --------------->
+                <a-box position="0 1 -6" width="18" height="2.5" depth="0.2" material="src:#outerwallTex;
+            repeat: 6 2"></a-box>
+                <a-box position="0 1 6" width="18" height="2.5" depth="0.2" material="src:#outerwallTex;
+            repeat: 6 2"></a-box>
+                <a-box position="-9 1 0" width="0.2" height="2.5" depth="12" material="src:#innerwallTex;
+            repeat: 4 2"></a-box>
+                <a-box position="9 1 0" width="0.2" height="2.5" depth="12" material="src:#innerwallTex;
+            repeat: 4 2"></a-box>
+            
+                <!-- Inner walls to make 3 rooms -->
+            <!-- Split left/right -->
+                <a-box position="0 1 0" width="0.2" height="2.5" depth="12" material="src:#innerwallTex;"></a-box>
+            <!-- Split left side into 2 rooms -->
+                <a-box position="-4.5 1 0" width="9" height="2.5" depth="0.2" color="#e9e3dc"></a-box>
+            
+            <!-- Ceiling -->
+                <a-plane rotation="90 0 0" position="0 2.5 0" width="18" height="12" color="#f7f7f7"></a-plane>
+            
+                <!-- LIVING ROOM (front-left) -->
+            <!-- Sofa -->
+                <a-box position="-6 0.5 3.5" width="3" height="1" depth="1" color="#6d4c41"></a-box>
+            <!-- Coffee table -->
+                <a-box position="-6 0.35 1.8" width="1.6" height="0.3" depth="1" color="#3e2723"></a-box>
+            <!-- TV -->
+                <a-box position="-8.4 1.2 1.8" width="0.1" height="1" depth="1.5" color="#111"></a-box>
+            <!-- Lamp (animated pulse) -->
+                <a-cylinder position="-3.5 0.9 4.8" radius="0.08" height="1.6" color="#777"></a-cylinder>
+                <a-sphere position="-3.5 1.75 4.8" radius="0.25" color="#fff3cc"
+                animation="property: light.intensity; from: 0.6; to: 1.0; dur: 1200; dir: alternate; loop: true"></a-sphere>
+                <a-light type="point" position="-3.5 1.75 4.8" intensity="0.8" distance="8"></a-light>
+            
+                 <!-- BEDROOM (back-left) -->
+            <!-- Bed -->
+                <a-box position="-6 0.35 -3.5" width="3.2" height="0.5" depth="2" color="#455a64"></a-box>
+                <a-box position="-6 0.7 -4.2" width="3.2" height="0.4" depth="0.6" color="#263238"></a-box>
+            <!-- Wardrobe -->
+                <a-box position="-8 1.1 -1.8" width="1.2" height="2.2" depth="0.6" color="#8d6e63"></a-box>
+            <!-- Rotating ceiling fan -->
+                <a-cylinder position="-6 2.35 -3.5" radius="0.05" height="0.2" color="#444"></a-cylinder>
+                <a-entity position="-6 2.3 -3.5" animation="property: rotation; to: 0 360 0; dur: 900; loop: true; easing: linear">
+                <a-box position="0.6 0 0" width="1.2" height="0.05" depth="0.15" color="#555"></a-box>
+                <a-box position="-0.6 0 0" width="1.2" height="0.05" depth="0.15" color="#555"></a-box>
+                </a-entity>
+            
+                <!-- KITCHEN (right side) -->
+            <!-- Counter -->
+                <a-box position="4 0.5 2" width="4" height="1" depth="1" color="#cfd8dc"></a-box>
+            <!-- Fridge -->
+                <a-box position="7.2 1 -4.5" width="1" height="2" depth="1" color="#eceff1"></a-box>
+            <!-- Dining table + chair -->
+                <a-box position="4 0.4 -2" width="2" height="0.3" depth="1.2" color="#5d4037"></a-box>
+                <a-box position="3 0.25 -3" width="0.5" height="0.5" depth="0.5" color="#6d4c41"></a-box>
+
+                <!-- POOL OUTSIDE (right-front) -->
+            <!-- Pool border -->
+                <a-box position="13 0.2 6" width="8" height="0.4" depth="6" color="#b0bec5"></a-box>
+            <!-- Pool hole (visual trick: inner box lowered) -->
+                <a-box position="13 -0.2 6" width="7.2" height="0.4" depth="5.2" color="#37474f"></a-box>
+            <!-- Water plane with animated UV offset (custom script) -->
+                <a-plane id="water" position="13 0.01 6" rotation="-90 0 0" width="7.0" height="5.0"
+                        material="src:#waterTex; repeat:4 3; opacity:0.85" water-move="speedU: 0.015; speedV: 0.01"></a-plane>
+
+            <!-- EXTRA ENGAGEMENT: trees/plants -->
+                <a-entity position="-14 0 10">
+                    <a-cylinder position="0 1 0" radius="0.3" height="2" color="#6d4c41"></a-cylinder>
+                    <a-sphere position="0 2.4 0" radius="1.2" color="#2e7d32"></a-sphere>
+                </a-entity>
+
+                <a-entity position="-12 0 -12">
+                    <a-cylinder position="0 1 0" radius="0.25" height="2" color="#6d4c41"></a-cylinder>
+                    <a-sphere position="0 2.3 0" radius="1" color="#388e3c"></a-sphere>
+                </a-entity>
+              
+        </a-scene>
+    </body>
+</html>
